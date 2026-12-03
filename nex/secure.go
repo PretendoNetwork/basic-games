@@ -21,8 +21,7 @@ func StartSecureServer() {
 
 	globals.SecureServer.BindPRUDPEndPoint(globals.SecureEndpoint)
 
-	globals.SecureServer.LibraryVersions.SetDefault(globals.Game.LibraryVersion)
-	globals.SecureServer.AccessKey = globals.Game.AccessKey
+	overrideGameSettings(globals.SecureServer, globals.Game)
 
 	if globals.Game.DebugRMCLog {
 		globals.SecureEndpoint.OnData(func(packet nex.PacketInterface) {

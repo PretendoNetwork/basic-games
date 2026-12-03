@@ -19,8 +19,7 @@ func StartAuthenticationServer() {
 
 	globals.AuthenticationServer.BindPRUDPEndPoint(globals.AuthenticationEndpoint)
 
-	globals.AuthenticationServer.LibraryVersions.SetDefault(globals.Game.LibraryVersion)
-	globals.AuthenticationServer.AccessKey = globals.Game.AccessKey
+	overrideGameSettings(globals.AuthenticationServer, globals.Game)
 
 	if globals.Game.DebugRMCLog {
 		globals.AuthenticationEndpoint.OnData(func(packet nex.PacketInterface) {
