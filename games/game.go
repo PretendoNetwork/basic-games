@@ -7,6 +7,53 @@ import (
 	"github.com/PretendoNetwork/nex-go/v2/types"
 )
 
+// ByteStreamSettings mirrors the nex-go ByteStreamSettings struct.
+// Used to override settings as needed. Fields are pointers so they are all optional
+type ByteStreamSettings struct {
+	// StringLengthSize is the size of the String type length field.
+	// Defaults to 2 (uint16). If set to 4, String length fields are read as a uint32. Uses a pointer to make the field optional
+	StringLengthSize *int
+
+	// PIDSize is the size of PID types.
+	// Defaults to 4 (uint32). If set to 8, PIDs are read as a uint64. Uses a pointer to make the field optional
+	PIDSize *int
+
+	// UseStructureHeader determines if structures have a header or not.
+	// Must be true for NEX 3.5.0+ games.
+	// Defaults to false. Uses a pointer to make the field optional
+	UseStructureHeader *bool
+}
+
+// PRUDPV0Settings mirrors the nex-go PRUDPV0Settings struct.
+// Used to override settings as needed. Fields are pointers so they are all optional
+type PRUDPV0Settings struct {
+	// IsQuazalMode determines if the connection uses Quazal mode or not.
+	// If true, the PRUDPv0 "type and flags" is read from a single byte rather than 2.
+	// Defaults to false. Uses a pointer to make the field optional
+	IsQuazalMode *bool
+
+	// EncryptedConnect determines if the CONNECT packet payload is encrypted or not.
+	// Defaults to false. Uses a pointer to make the field optional
+	EncryptedConnect *bool
+
+	// LegacyConnectionSignature determines if PRUDPv0 uses the legacy connection signature or not.
+	// Defaults to false. Uses a pointer to make the field optional
+	LegacyConnectionSignature *bool
+
+	// UseEnhancedChecksum determines the size of the PRUDPv0 checksum.
+	// If true, the checksum is read as 4 bytes. Otherwise it is read as a single byte.
+	// Defaults to false. Uses a pointer to make the field optional
+	UseEnhancedChecksum *bool
+}
+
+// PRUDPV1Settings mirrors the nex-go PRUDPV1Settings struct.
+// Used to override settings as needed. Fields are pointers so they are all optional
+type PRUDPV1Settings struct {
+	// LegacyConnectionSignature determines if PRUDPv1 uses the legacy connection signature or not.
+	// Defaults to false. Uses a pointer to make the field optional
+	LegacyConnectionSignature *bool
+}
+
 // Game stores the per-game configuration data for a given game
 type Game struct {
 	// Slug identifies the game via the PN_GAME environment variable
@@ -23,8 +70,34 @@ type Game struct {
 	// AccessKey is the games PRUDP access key
 	AccessKey string
 
+	// KerberosTicketVersion is games Kerberos ticket version.
+	// Version 0 is the original version with only the encrypted ticket body.
+	// Version 1 is the new version with per-ticket key.
+	// Defaults to version 0. Uses a pointer to make the field optional
+	KerberosTicketVersion *int
+
+	// SessionKeyLength is length of the games session key in bytes.
+	// Defaults to 32. Uses a pointer to make the field optional
+	SessionKeyLength *int
+
+	// FragmentSize is the max length a games packets payloads can be in bytes.
+	// Defaults to 1300. Uses a pointer to make the field optional
+	FragmentSize *int
+
 	// LibraryVersion is the NEX library version the game was built against
 	LibraryVersion *nex.LibraryVersion
+
+	// ByteStreamSettings mirrors the nex-go ByteStreamSettings struct.
+	// Used to override settings as needed. Fields are pointers so they are all optional
+	ByteStreamSettings ByteStreamSettings
+
+	// PRUDPV0Settings mirrors the nex-go PRUDPV0Settings struct.
+	// Used to override settings as needed. Fields are pointers so they are all optional
+	PRUDPV0Settings PRUDPV0Settings
+
+	// PRUDPV1Settings mirrors the nex-go PRUDPV1Settings struct.
+	// Used to override settings as needed. Fields are pointers so they are all optional
+	PRUDPV1Settings PRUDPV1Settings
 
 	// AuthenticationEndpointStreamID is the PRUDP virtual port stream ID that the authentication
 	// endpoint binds to

@@ -33,5 +33,6 @@ func registerCommonAuthenticationServerProtocols() {
 		commonTicketGrantingProtocol.SecureStationURL = secureStationURL
 		commonTicketGrantingProtocol.BuildName = types.NewString(globals.Game.BuildName)
 		commonTicketGrantingProtocol.SecureServerAccount = globals.SecureServerAccount
+		commonTicketGrantingProtocol.SessionKeyLength = globals.AuthenticationServer.SessionKeyLength
 	}
 }
