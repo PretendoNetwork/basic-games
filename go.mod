@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/PretendoNetwork/grpc/go v0.0.0-20261111211536-4817f610644e
 	github.com/PretendoNetwork/nex-go/v2 v2.3.6
-	github.com/PretendoNetwork/nex-protocols-common-go/v2 v2.6.1
+	github.com/PretendoNetwork/nex-protocols-common-go/v2 v2.7.0
 	github.com/PretendoNetwork/nex-protocols-go/v2 v2.3.8
 	github.com/PretendoNetwork/plogger-go v1.1.0
 	github.com/joho/godotenv v1.5.1
