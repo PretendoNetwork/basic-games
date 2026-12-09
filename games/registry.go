@@ -8,6 +8,7 @@ import (
 var registry = map[string]*Game{
 	tetrisAxis.Slug:                 &tetrisAxis,
 	residentEvilRevelations3DS.Slug: &residentEvilRevelations3DS,
+	PES20133D.Slug:                  &PES20133D,
 }
 
 // Get returns the game with the given slug
